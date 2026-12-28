@@ -13,8 +13,15 @@
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <link rel="stylesheet" href="html/css/ar.build.css">
+    <link rel="stylesheet" href="html/css/theme.css">
+    <script src="html/js/theme.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased selection:bg-merah-600 selection:text-white">
+
+    <!-- Tombol Ganti Tema (Dark / Light) -->
+    <button id="theme-toggle" type="button" class="theme-btn" aria-label="Ganti tema" aria-pressed="false">
+        <i class="ph-fill ph-moon text-lg" aria-hidden="true"></i><span>Gelap</span>
+    </button>
 
     <!-- Toast Notification Container (Pengganti alert()) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -104,10 +111,6 @@
                         <i class="ph ph-book-open-text text-base text-merah-600"></i>
                         Etika & Aturan
                     </button>
-                    <a href="#form-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-merah-600 hover:bg-merah-700 shadow-sm shadow-merah-600/25 transition-all active:scale-95">
-                        <i class="ph-bold ph-pencil-simple-line"></i>
-                        <span>Sampaikan Aspirasi</span>
-                    </a>
                 </div>
             </div>
         </div>
