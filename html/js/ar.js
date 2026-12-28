@@ -9,102 +9,6 @@ const DAFTAR_PROVINSI = [
     "Papua", "Papua Barat", "Papua Selatan", "Papua Tengah", "Papua Pegunungan", "Papua Barat Daya"
 ];
 
-const DATA_AWAL = [];
-/* Legacy sample data:
-
-    {
-        id: "asp-101",
-        nama: "Rina Kartika",
-        anonim: false,
-        provinsi: "Jawa Timur",
-        kategori: "Infrastruktur",
-        jenis: "Keluhan",
-        judul: "Perbaikan Penerangan Jalan Umum (PJU) di Jalur Penghubung Antar Kecamatan",
-        isi: "Beberapa titik lampu jalan di jalur utama penghubung Kediri–Pare padam sejak dua bulan lalu sehingga rawan kecelakaan pada malam hari. Mohon dinas terkait melakukan pengecekan berkala dan mengganti lampu yang rusak dengan tenaga surya agar lebih hemat energi.",
-        dukungan: 142,
-        didukung: false,
-        status: "Sedang Dibahas",
-        waktu: "2 jam yang lalu",
-        timestamp: Date.now() - 7200000
-    },
-    {
-        id: "asp-102",
-        nama: "Warga Anonim",
-        anonim: true,
-        provinsi: "DKI Jakarta",
-        kategori: "Layanan Publik",
-        jenis: "Apresiasi",
-        judul: "Apresiasi Digitalisasi Antrean Puskesmas yang Semakin Cepat dan Tertib",
-        isi: "Terima kasih atas pembaruan sistem pendaftaran daring di fasilitas kesehatan tingkat pertama. Orang tua saya kini tidak perlu mengantre sejak subuh karena estimasi jam pelayanan sudah tertera jelas di aplikasi.",
-        dukungan: 198,
-        didukung: false,
-        status: "Selesai",
-        waktu: "5 jam yang lalu",
-        timestamp: Date.now() - 18000000
-    },
-    {
-        id: "asp-103",
-        nama: "Ahmad Fauzi",
-        anonim: false,
-        provinsi: "Sulawesi Selatan",
-        kategori: "Ekonomi",
-        jenis: "Saran",
-        judul: "Pelatihan Pemasaran Digital & Sertifikasi Halal Gratis bagi Pelaku UMKM Pesisir",
-        isi: "Banyak pelaku usaha olahan hasil laut di daerah kami memiliki produk berkualitas tetapi terkendala izin edar dan pemasaran daring. Kami mengusulkan program pendampingan terpadu di tingkat kelurahan agar UMKM lokal dapat naik kelas.",
-        dukungan: 115,
-        didukung: false,
-        status: "Sedang Dibahas",
-        waktu: "1 hari yang lalu",
-        timestamp: Date.now() - 86400000
-    },
-    {
-        id: "asp-104",
-        nama: "Ni Luh Putu Sari",
-        anonim: false,
-        provinsi: "Bali",
-        kategori: "Lingkungan",
-        jenis: "Saran",
-        judul: "Penambahan Tempat Pemilahan Sampah Organik dan Anorganik di Area Pasar Tradisional",
-        isi: "Untuk mengurangi beban tempat pembuangan akhir, pengelola pasar tradisional sebaiknya difasilitasi tempat sampah terpilah serta bank sampah keliling setiap akhir pekan agar pedagang terbiasa memilah limbah dari sumbernya.",
-        dukungan: 89,
-        didukung: false,
-        status: "Menunggu Tinjauan",
-        waktu: "2 hari yang lalu",
-        timestamp: Date.now() - 172800000
-    },
-    {
-        id: "asp-105",
-        nama: "Hendrikus L.",
-        anonim: false,
-        provinsi: "Nusa Tenggara Timur",
-        kategori: "Pendidikan",
-        jenis: "Keluhan",
-        judul: "Pemerataan Akses Internet Sekolah untuk Mendukung Asesmen Berbasis Komputer",
-        isi: "Beberapa sekolah menengah di wilayah kepulauan masih mengalami kendala sinyal saat pelaksanaan ujian berbasis digital. Diharapkan ada dukungan penguat sinyal atau VSAT khusus pendidikan agar siswa mendapatkan kesempatan belajar yang setara.",
-        dukungan: 176,
-        didukung: false,
-        status: "Sedang Dibahas",
-        waktu: "3 hari yang lalu",
-        timestamp: Date.now() - 259200000
-    },
-    {
-        id: "asp-106",
-        nama: "dr. Ratna Dewi",
-        anonim: false,
-        provinsi: "Jawa Barat",
-        kategori: "Kesehatan",
-        jenis: "Saran",
-        judul: "Integrasi Rekam Medis Elektronik Antar Rumah Sakit Rujukan Daerah",
-        isi: "Pasien rujukan sering kali harus mengulang pemeriksaan laboratorium dasar karena data dari faskes sebelumnya belum terhubung. Percepatan integrasi satu data kesehatan akan sangat menghemat biaya dan waktu penanganan pasien.",
-        dukungan: 134,
-        didukung: false,
-        status: "Selesai",
-        waktu: "4 hari yang lalu",
-        timestamp: Date.now() - 345600000
-    }
-];
-*/
-
 let daftarAspirasi = [];
 
 async function muatData() {
@@ -113,14 +17,7 @@ async function muatData() {
     } catch (error) {
         console.error('Gagal memuat database:', error);
         daftarAspirasi = [];
-    }
-}
-
-async function simpanData() {
-    try {
-        await AspirasDB.saveAll(daftarAspirasi);
-    } catch (error) {
-        console.error('Gagal menyimpan database:', error);
+        tampilkanNotifikasi('Gagal memuat data. Coba muat ulang halaman.', 'error');
     }
 }
 
@@ -313,20 +210,24 @@ function renderStatistik() {
     }).join('');
 }
 
-function toggleDukungan(id) {
+async function toggleDukungan(id) {
     const item = daftarAspirasi.find(item => item.id === id);
-    if (!item) return;
+    if (!item || item.proses) return;
+    item.proses = true;
 
-    item.dukungan += item.didukung ? -1 : 1;
-    item.didukung = !item.didukung;
-
-    if (item.didukung) {
-        tampilkanNotifikasi('Terima kasih! Dukungan Anda telah ditambahkan.', 'success');
+    try {
+        const naik = !item.didukung;
+        item.dukungan = await AspirasDB.dukung(id, naik);
+        item.didukung = naik;
+        if (naik) tampilkanNotifikasi('Terima kasih! Dukungan Anda telah ditambahkan.', 'success');
+        renderFeed();
+        renderStatistik();
+    } catch (error) {
+        console.error(error);
+        tampilkanNotifikasi('Dukungan gagal disimpan.', 'error');
+    } finally {
+        item.proses = false;
     }
-
-    simpanData();
-    renderFeed();
-    renderStatistik();
 }
 
 function salinTautanAspirasi(id) {
@@ -408,7 +309,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     const form = document.getElementById('aspirasi-form');
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
 
         const isAnonim = checkAnonim.checked;
@@ -424,23 +325,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
-        const timestamp = Date.now();
-        daftarAspirasi.unshift({
-            id: `asp-${timestamp}`,
-            nama,
-            anonim: isAnonim,
-            provinsi,
-            kategori,
-            jenis,
-            judul,
-            isi,
-            dukungan: 1,
-            didukung: true,
-            status: 'Menunggu Tinjauan',
-            waktu: 'Baru saja',
-            timestamp
-        });
-        simpanData();
+        const tombol = form.querySelector('[type="submit"]');
+        tombol.disabled = true;
+        try {
+            const baru = await AspirasDB.tambah({ nama, anonim: isAnonim, provinsi, kategori, jenis, judul, isi });
+            daftarAspirasi.unshift(baru);
+        } catch (error) {
+            console.error(error);
+            tampilkanNotifikasi('Gagal mengirim. Isian Anda masih ada, silakan coba lagi.', 'error');
+            return;
+        } finally {
+            tombol.disabled = false;
+        }
 
         form.reset();
         inputNama.disabled = false;

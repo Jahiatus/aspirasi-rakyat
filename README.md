@@ -11,7 +11,7 @@ This project demonstrates:
 - Search and filtering
 - Aspiration support counters
 - Live summary and category statistics
-- Browser data storage with IndexedDB
+- Browser data storage with Supabase
 - Separation of HTML, CSS, JavaScript, and database code
 
 ## Run the Website
@@ -45,14 +45,12 @@ http://localhost:4173/
 
 ## Database
 
-The site uses IndexedDB in the current browser. Submitted aspirations are stored on the device and remain available after refreshing or reopening the page.
-
-This is a learning prototype, not a shared server database. Data is not synchronized between browsers or devices.
+Data disimpan di Supabase. Jalankan `schema.sql` di SQL Editor, lalu isi URL dan publishable key di `html/js/database.js`.
 
 ## Tech
 
 - HTML
 - Tailwind CSS CDN
 - Vanilla JavaScript
-- IndexedDB
+- Supabase
 - Phosphor Icons
