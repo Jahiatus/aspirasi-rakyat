@@ -1,6 +1,6 @@
 // Ganti dua nilai ini dengan milik project Supabase Anda.
 // Publishable key memang boleh ada di browser. JANGAN pakai secret key.
-const SUPABASE_URL = 'https://mhyaouceabhncnxytjmz.supabase.co/rest/v1/';
+const SUPABASE_URL = 'https://mhyaouceabhncnxytjmz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_KhJqTrLDZusW27_F6zmrCQ_uGYFtM5T';
 
 const AspirasDB = (() => {
